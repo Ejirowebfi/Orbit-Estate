@@ -1,0 +1,30 @@
+{
+  "name": "orbit-estate",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/webapp",
+    "apps/shared",
+    "apps/api"
+  ],
+  "scripts": {
+    "install:all": "bun install && cd apps/contracts && cargo build",
+    "dev": "bun run dev:webapp & bun run dev:api",
+    "dev:webapp": "bun --cwd apps/webapp run dev",
+    "dev:contracts": "cd apps/contracts && cargo watch -x build",
+    "dev:api": "bun --cwd apps/api run dev",
+    "build": "bun run build:shared && bun run build:webapp && bun run build:api && bun run build:contracts",
+    "build:shared": "bun --cwd apps/shared run build",
+    "build:webapp": "bun --cwd apps/webapp run build",
+    "build:api": "bun --cwd apps/api run build",
+    "build:contracts": "cd apps/contracts && cargo build --release",
+    "test": "bun --cwd apps/webapp run test && bun --cwd apps/api run test && cd apps/contracts && cargo test",
+    "lint": "bun --cwd apps/webapp run lint && bun --cwd apps/api run lint",
+    "typecheck": "bun --cwd apps/webapp run typecheck && bun --cwd apps/api run typecheck",
+    "migrate": "bash scripts/migrate.sh"
+  },
+  "devDependencies": {
+    "prettier": "3.2.5",
+    "eslint": "8.57.0"
+  }
+}
